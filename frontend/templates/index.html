@@ -29,6 +29,9 @@
        <button class="btn" type="submit">Submit</button>
 
       </form>
+      {% if error %}
+         <p class="error" style="color: red;">{{error}}</p>
+      {% endif %}
     </div>
 
 
