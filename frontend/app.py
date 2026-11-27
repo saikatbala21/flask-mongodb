@@ -1,4 +1,4 @@
-from flask import Flask,request,render_template
+from flask import Flask,request,render_template,redirect,url_for,jsonify
 import requests
 
 BACKEND_URL='http://127.0.0.1:9000'
@@ -14,14 +14,22 @@ def submit():
     f_data=request.form.to_dict()
     if not f_data:
             return 'There are some error Data is not submited'
-    requests.post(BACKEND_URL+'/submit',json=f_data)
-    return 'Data Submitted successfully'
+    try:
+      res=requests.post(BACKEND_URL+'/submit',json=f_data)
+      return  redirect(url_for('success'))
+    except requests.RequestException as exc:
+        return render_template('index.html',error=f'Submission faild:{exc}')
+@app.route('/success')
+def success():
+     return render_template('status.html')    
 
 @app.route('/get-data')
 def get_data():
-    res=requests.get(BACKEND_URL+'/view')
-    data=res.json()
-    return data
+    try:
+     res=requests.get(BACKEND_URL+'/view')
+     return jsonify(res.json())
+    except requests.RequestException as exc:
+        return jsonify({'error',f'Faild to fetch data from backend:{exc}'})
     
     
 if __name__=='__main__':

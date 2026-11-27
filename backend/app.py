@@ -15,20 +15,25 @@ def submit():
     f_data=request.get_json(silent=True) or request.form.to_dict()
     if not f_data:
         return jsonify({'error': 'No data recived from form'})
-    collection.insert_one(f_data)
-    return 'Data Submitted successfully'
-
+    try:
+      res=collection.insert_one(f_data)
+      return jsonify({'inserted_id':str(res.inserted_id)})
+    except Exception as exc:
+        return jsonify({'error': f'Database insertion failed: {exc}'})
 @app.route('/view')
 def view():
-    data = collection.find({}, {'_id': 0})
-    data=list(data)
-    for item in data:
-      print(item)
-      
-    data={
-        'data':data
-    }
-    return jsonify(data)
+  try:
+      data = list(collection.find({}, {'_id': 0}))
+      return jsonify({'data':data})
+  except Exception as exc:
+     return jsonify({'error': f'Database insertion failed:{exc}'})
+@app.route('/api')
+def api():
+    with open('data.txt') as f:
+        item=[line.strip() for line in f if line.strip()]
+    return jsonify(item)
+    
+        
 
 if __name__=='__main__':
     app.run(host='0.0.0.0',port=9000,debug=True)
