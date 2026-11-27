@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Page</title>
+</head>
+<body>
+    <div class="head">
+      <h2>Registration </h2>
+      <p id="p1">Welcome To The Registration Page</p>
+    </div>
+   <div class="form">
+      <form class="from" action="/submit" method="post">
+       
+       <div class="in1">
+         <label id="l1">Name:</label>
+         <input id="in1"  name='name' type="text" placeholder="Name" required/>
+        </div>
+       
+       <div class="in1">
+         <label id="l1">Password:</label>
+         <input id="in1"  name='password' type="password" placeholder="Password" required/>
+        </div>
+       
+       <div class="in1">
+         <label id="l1">Phone NO:</label>
+         <input id="in1"  name='Phone' type="number" placeholder="Phone NO" required/>
+       </div>
+       <button class="btn" type="submit">Submit</button>
+
+      </form>
+    </div>
+
+
+</body>
+<style>
+    h2{
+        color: brown;
+        padding-left: 40rem;
+    }
+    #p1{
+        color: green;
+         padding-left: 36.5rem;
+    }
+
+    body{
+        color:whitesmoke;
+
+    }
+    .form{
+        width:600px;
+        height: 240px;
+        align-items: center;
+        border: 1px solid gray;
+        margin-left: 22.5rem;
+        margin-top: 80px;
+    }
+    #l1{
+        color:rgb(161, 50, 89);
+
+    }
+    #in1{
+        width:20rem;
+        height:20px;
+    }
+    .in1{
+        gap: 20px;
+        padding: 15px;
+
+    }
+    .btn{
+        padding: 10px;
+        margin-left: 10px;
+    }
+    
+
+      
+</style>
+</html>
