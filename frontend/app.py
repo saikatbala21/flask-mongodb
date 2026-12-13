@@ -30,11 +30,12 @@ def todo():
 @app.route('/submittodoitem',methods=['POST'])
 def submit_todo():
     todo_data={
+        'iID':request.form.get('iID'),
         'iname':request.form.get('iname'),
         'ides':request.form.get('ides')
     }
-    if not todo_data['iname'] or not todo_data['ides']:
-        return render_template('todo.html', error='Item Name and Item Description are required')
+    if not all(todo_data.values()):
+        return render_template('todo.html', error='Item ID ,Name and Item Description are required')
     try:
       res = requests.post(BACKEND_URL +'/submittodoitem', json=todo_data)
       return redirect(url_for('success'))

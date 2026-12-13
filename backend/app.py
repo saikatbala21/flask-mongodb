@@ -22,6 +22,29 @@ def submit():
     except Exception as exc:
         return jsonify({'error': f'Database insertion failed: {exc}'})
     
+@app.route('/submittodoitem',methods=['POST'])
+def submit_todo(): 
+  data=request.get_json(silent=True) or request.form.to_dict()
+  itemID=data.get('iID')
+  name=data.get('iname')
+  description=data.get('ides')
+  
+  if not name or not description:
+      return jsonify({'error':'Item name and description required'})
+  try:
+    res=todo.insert_one({
+        'iID':Iid,
+        'iname': iname,
+        'ides': ides
+      
+    })
+    return jsonify({
+      'message':'Item stored successfully',
+      'itemDescription': description
+    })
+  except Exception as exc:
+          return jsonify({'error': f'Database insertion failed: {exc}'})
+    
 
 @app.route('/view')
 def view():
