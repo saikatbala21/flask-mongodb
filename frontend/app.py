@@ -21,7 +21,25 @@ def submit():
         return render_template('index.html',error=f'Submission faild:{exc}')
 @app.route('/success')
 def success():
-     return render_template('status.html')    
+     return render_template('status.html') 
+ 
+@app.route('/todo')   
+def todo():
+     return render_template('todo.html') 
+ 
+@app.route('/submittodoitem',methods=['POST'])
+def submit_todo():
+    todo_data={
+        'iname':request.form.get('iname'),
+        'ides':request.form.get('ides')
+    }
+    if not todo_data['iname'] or not todo_data['ides']:
+        return render_template('todo.html', error='Item Name and Item Description are required')
+    try:
+      res = requests.post(BACKEND_URL +'/submittodoitem', json=todo_data)
+      return redirect(url_for('success'))
+    except requests.RequestException as exc:
+            return render_template('todo.html',error=f'Submission faild:{exc}')
 
 @app.route('/get-data')
 def get_data():

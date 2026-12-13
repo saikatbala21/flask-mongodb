@@ -8,6 +8,7 @@ MONGO_URI=os.getenv('MONGO_URI')
 client=pymongo.MongoClient(MONGO_URI)
 db=client.demo
 collection=db['demo_data']
+todo=db['todo_item']
 app=Flask(__name__)
 
 @app.route('/submit',methods=['POST'])
@@ -20,6 +21,8 @@ def submit():
       return jsonify({'inserted_id':str(res.inserted_id)})
     except Exception as exc:
         return jsonify({'error': f'Database insertion failed: {exc}'})
+    
+
 @app.route('/view')
 def view():
   try:
