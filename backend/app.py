@@ -26,6 +26,7 @@ def submit():
 def submit_todo(): 
   data=request.get_json(silent=True) or request.form.to_dict()
   itemID=data.get('iID')
+  itemUUID=data.get('iUUID')
   name=data.get('iname')
   description=data.get('ides')
   
@@ -33,7 +34,8 @@ def submit_todo():
       return jsonify({'error':'Item name and description required'})
   try:
     res=todo.insert_one({
-        'iID':Iid,
+        'iID':iId,
+        'iUUID':iUUID,
         'iname': iname,
         'ides': ides
       
