@@ -32,11 +32,12 @@ def submit_todo():
     todo_data={
         'iID':request.form.get('iID'),
         'iUUID':request.form.get('iUUID'),
+        'iHash':request.form.get('iHash'),
         'iname':request.form.get('iname'),
         'ides':request.form.get('ides')
     }
     if not all(todo_data.values()):
-        return render_template('todo.html', error='Item ID,UUID,Name and Item Description are required')
+        return render_template('todo.html', error='Item ID,UUID,Hash,Name and Item Description are required')
     try:
       res = requests.post(BACKEND_URL +'/submittodoitem', json=todo_data)
       return redirect(url_for('success'))

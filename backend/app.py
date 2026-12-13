@@ -27,6 +27,7 @@ def submit_todo():
   data=request.get_json(silent=True) or request.form.to_dict()
   itemID=data.get('iID')
   itemUUID=data.get('iUUID')
+  itemHash=data.get('iHash')
   name=data.get('iname')
   description=data.get('ides')
   
@@ -36,6 +37,7 @@ def submit_todo():
     res=todo.insert_one({
         'iID':iId,
         'iUUID':iUUID,
+        'iHash':iHash,
         'iname': iname,
         'ides': ides
       
